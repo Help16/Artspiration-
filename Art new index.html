@@ -1,0 +1,1970 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artspiration | Premium Custom Paper Products & Design Studio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --deep-purple: #2D1B4E;
+            --vibrant-teal: #00D9C0;
+            --accent-orange: #FF6B35;
+            --soft-cream: #FFF8F0;
+            --warm-white: #FFFBF5;
+            --charcoal: #1a1a1a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--warm-white);
+            color: var(--charcoal);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        .nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1rem 1.5rem;
+            z-index: 1000;
+            background: rgba(255, 251, 245, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(45, 27, 78, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--deep-purple);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--deep-purple), var(--vibrant-teal));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--deep-purple);
+            font-weight: 600;
+            font-size: 0.95rem;
+            position: relative;
+            padding: 0.5rem 0;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-orange);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--vibrant-teal);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            color: var(--deep-purple);
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 8rem 1.5rem 4rem;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--deep-purple) 0%, #1a0f2e 50%, var(--deep-purple) 100%);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(0, 217, 192, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 107, 53, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(255, 255, 255, 0.05) 0%, transparent 30%);
+            animation: pulse 20s ease-in-out infinite;
+        }
+
+        .hero-pattern {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0.03;
+            background-image: repeating-linear-gradient(45deg, transparent, transparent 35px, rgba(255,255,255,.1) 35px, rgba(255,255,255,.1) 70px);
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 900px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 107, 53, 0.2);
+            color: var(--accent-orange);
+            padding: 0.6rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(255, 107, 53, 0.3);
+            animation: slideInDown 1s ease;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 10vw, 6rem);
+            font-weight: 900;
+            color: white;
+            line-height: 1.05;
+            margin-bottom: 1.5rem;
+            animation: slideInUp 1s ease 0.2s both;
+            text-shadow: 0 4px 30px rgba(0,0,0,0.3);
+        }
+
+        .hero h1 span {
+            color: var(--vibrant-teal);
+            position: relative;
+            display: inline-block;
+        }
+
+        .hero h1 span::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10'%3E%3Cpath d='M0 5 Q 25 10, 50 5 T 100 5' stroke='%23FF6B35' fill='none' stroke-width='3'/%3E%3C/svg%3E") no-repeat center;
+            background-size: 100% 100%;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.2rem, 3vw, 1.6rem);
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 1rem;
+            font-weight: 400;
+            animation: slideInUp 1s ease 0.4s both;
+        }
+
+        .hero-description {
+            font-size: 1.1rem;
+            color: rgba(255,255,255,0.7);
+            max-width: 600px;
+            margin: 0 auto 3rem;
+            animation: slideInUp 1s ease 0.5s both;
+        }
+
+        .hero-visuals {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+            animation: slideInUp 1s ease 0.6s both;
+        }
+
+        .hero-item {
+            width: 80px;
+            height: 80px;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            border: 1px solid rgba(255,255,255,0.2);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .hero-item:hover {
+            transform: translateY(-10px) rotate(5deg);
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: slideInUp 1s ease 0.7s both;
+        }
+
+        .cta-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: linear-gradient(135deg, var(--vibrant-teal) 0%, #00b8a3 100%);
+            color: var(--deep-purple);
+            padding: 1.2rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 1.1rem;
+            box-shadow: 0 10px 30px rgba(0, 217, 192, 0.4);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .cta-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 217, 192, 0.6);
+            border-color: white;
+        }
+
+        .cta-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: transparent;
+            color: white;
+            padding: 1.2rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            border: 2px solid rgba(255,255,255,0.3);
+            transition: all 0.3s ease;
+        }
+
+        .cta-secondary:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: white;
+        }
+
+        @keyframes slideInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideInDown {
+            from { opacity: 0; transform: translateY(-40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Section Styles */
+        section {
+            padding: 6rem 1.5rem;
+            position: relative;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-tag {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--accent-orange), #ff8c5a);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            color: var(--deep-purple);
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* About Section */
+        .about {
+            background: var(--warm-white);
+            position: relative;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #444;
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+        }
+
+        .highlight-box {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            border-left: 5px solid var(--vibrant-teal);
+            box-shadow: 0 10px 30px rgba(45, 27, 78, 0.1);
+            margin: 2rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .highlight-box::before {
+            content: '"';
+            position: absolute;
+            top: -20px;
+            right: 20px;
+            font-family: 'Playfair Display', serif;
+            font-size: 8rem;
+            color: var(--vibrant-teal);
+            opacity: 0.1;
+            line-height: 1;
+        }
+
+        /* Mission/Vision Cards within About */
+        .mv-section {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .mv-card {
+            padding: 2.5rem;
+            background: linear-gradient(135deg, var(--deep-purple) 0%, #3d2466 100%);
+            border-radius: 20px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mv-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(45deg, transparent, transparent 30px, rgba(255,255,255,0.03) 30px, rgba(255,255,255,0.03) 60px);
+        }
+
+        .mv-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--vibrant-teal);
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .mv-card p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: rgba(255,255,255,0.9);
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Who We Serve Section */
+        .audience {
+            background: var(--warm-white);
+        }
+
+        .audience-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .audience-card {
+            background: white;
+            border-radius: 24px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 40px rgba(45, 27, 78, 0.08);
+            border: 1px solid rgba(45, 27, 78, 0.05);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .audience-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--vibrant-teal), var(--accent-orange));
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .audience-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(45, 27, 78, 0.15);
+        }
+
+        .audience-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .audience-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--deep-purple), #4A306D);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: white;
+        }
+
+        .audience-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--deep-purple);
+            margin-bottom: 1rem;
+        }
+
+        .audience-card > p {
+            color: #555;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .audience-list {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+
+        .audience-list li {
+            padding: 0.5rem 0;
+            color: #666;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .audience-list li::before {
+            content: '✓';
+            color: var(--vibrant-teal);
+            font-weight: bold;
+        }
+
+        .graphic-design-examples {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px dashed rgba(45, 27, 78, 0.2);
+        }
+
+        .graphic-design-examples h4 {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent-orange);
+            margin-bottom: 0.8rem;
+            font-weight: 700;
+        }
+
+        .design-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .design-tag {
+            background: rgba(0, 217, 192, 0.1);
+            color: var(--deep-purple);
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            border: 1px solid rgba(0, 217, 192, 0.3);
+        }
+
+        /* Products Section */
+        .products {
+            background: linear-gradient(135deg, #f8f4ff 0%, var(--warm-white) 100%);
+            position: relative;
+        }
+
+        .products::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(0, 217, 192, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(45, 27, 78, 0.08);
+            transition: all 0.4s ease;
+            border: 1px solid rgba(45, 27, 78, 0.05);
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 25px 60px rgba(45, 27, 78, 0.15);
+        }
+
+        .product-visual {
+            height: 220px;
+            background: linear-gradient(135deg, var(--deep-purple) 0%, #3d2466 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-visual::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .product-info {
+            padding: 2rem;
+        }
+
+        .product-badge {
+            display: inline-block;
+            background: rgba(0, 217, 192, 0.1);
+            color: var(--vibrant-teal);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 0.8rem;
+        }
+
+        .product-info h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            color: var(--deep-purple);
+            margin-bottom: 0.8rem;
+        }
+
+        .product-info > p {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .product-meta {
+            display: flex;
+            gap: 1rem;
+            font-size: 0.85rem;
+            color: #888;
+        }
+
+        .product-meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        /* Graphic Design Section */
+        .graphic-design {
+            background: var(--deep-purple);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .graphic-design::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                repeating-linear-gradient(45deg, transparent, transparent 50px, rgba(255,255,255,0.03) 50px, rgba(255,255,255,0.03) 100px),
+                radial-gradient(circle at 20% 80%, rgba(0, 217, 192, 0.1) 0%, transparent 40%);
+        }
+
+        .graphic-design .section-title {
+            color: white;
+        }
+
+        .graphic-design .section-subtitle {
+            color: rgba(255,255,255,0.7);
+        }
+
+        .design-services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .design-service-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .design-service-card:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-5px);
+            border-color: var(--vibrant-teal);
+        }
+
+        .design-service-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .design-service-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: var(--vibrant-teal);
+            margin-bottom: 0.5rem;
+        }
+
+        .design-service-card p {
+            color: rgba(255,255,255,0.8);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .design-note {
+            text-align: center;
+            margin-top: 3rem;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            z-index: 1;
+        }
+
+        .design-note p {
+            color: rgba(255,255,255,0.9);
+            font-size: 1.1rem;
+            font-style: italic;
+        }
+
+        /* FAQ Section */
+        .faqs {
+            background: var(--warm-white);
+        }
+
+        .faq-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: white;
+            border-radius: 16px;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 5px 20px rgba(45, 27, 78, 0.08);
+            border: 1px solid rgba(45, 27, 78, 0.05);
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 1.5rem 2rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+            transition: all 0.3s ease;
+        }
+
+        .faq-question:hover {
+            background: rgba(0, 217, 192, 0.05);
+        }
+
+        .faq-question h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            color: var(--deep-purple);
+            margin: 0;
+            padding-right: 1rem;
+        }
+
+        .faq-toggle {
+            font-size: 1.5rem;
+            color: var(--vibrant-teal);
+            font-weight: 300;
+            transition: transform 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .faq-item.active .faq-toggle {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            padding: 0 2rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .faq-item.active .faq-answer {
+            padding: 0 2rem 2rem;
+            max-height: 1000px;
+        }
+
+        .faq-answer p {
+            color: #555;
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        .faq-answer ul {
+            margin: 1rem 0;
+            padding-left: 1.5rem;
+            color: #555;
+        }
+
+        .faq-answer li {
+            margin-bottom: 0.5rem;
+            line-height: 1.6;
+        }
+
+        .faq-answer strong {
+            color: var(--deep-purple);
+        }
+
+        /* Why It Matters Section */
+        .impact {
+            background: var(--deep-purple);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .impact::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                repeating-linear-gradient(45deg, transparent, transparent 50px, rgba(255,255,255,0.03) 50px, rgba(255,255,255,0.03) 100px),
+                radial-gradient(circle at 80% 20%, rgba(0, 217, 192, 0.1) 0%, transparent 40%);
+        }
+
+        .impact .section-title {
+            color: white;
+        }
+
+        .impact .section-subtitle {
+            color: rgba(255,255,255,0.7);
+        }
+
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .impact-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            padding: 2.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.4s ease;
+            text-align: center;
+        }
+
+        .impact-card:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-5px);
+            border-color: var(--vibrant-teal);
+        }
+
+        .impact-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            font-weight: 900;
+            color: var(--vibrant-teal);
+            line-height: 1;
+            margin-bottom: 1rem;
+        }
+
+        .impact-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        .impact-card p {
+            color: rgba(255,255,255,0.8);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* Process Section */
+        .process {
+            background: var(--warm-white);
+        }
+
+        .process-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 3rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .process-step {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 2rem;
+            align-items: start;
+            padding: 2rem;
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 10px 40px rgba(45, 27, 78, 0.06);
+            border: 1px solid rgba(45, 27, 78, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .process-step:hover {
+            box-shadow: 0 15px 50px rgba(45, 27, 78, 0.1);
+            transform: translateX(10px);
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--accent-orange), #ff8c5a);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 800;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .step-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--deep-purple);
+            margin-bottom: 0.5rem;
+        }
+
+        .step-content p {
+            color: #666;
+            line-height: 1.7;
+        }
+
+        /* Gallery Section */
+        .gallery {
+            background: linear-gradient(135deg, #f0f4ff 0%, var(--warm-white) 100%);
+            padding: 4rem 1.5rem;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            aspect-ratio: 1;
+            background: white;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            box-shadow: 0 10px 30px rgba(45, 27, 78, 0.08);
+            transition: all 0.4s ease;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gallery-item::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, var(--deep-purple), var(--vibrant-teal));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .gallery-item span {
+            position: relative;
+            z-index: 1;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05) rotate(2deg);
+            border-color: var(--vibrant-teal);
+        }
+
+        .gallery-item:hover::before {
+            opacity: 0.1;
+        }
+
+        .gallery-item:hover span {
+            transform: scale(1.2);
+        }
+
+        /* Contact Section */
+        .contact {
+            background: var(--warm-white);
+            position: relative;
+        }
+
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .contact-info h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: var(--deep-purple);
+            margin-bottom: 1rem;
+        }
+
+        .contact-info > p {
+            color: #666;
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        .contact-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(45, 27, 78, 0.12);
+            border: 2px solid var(--vibrant-teal);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 217, 192, 0.1) 0%, transparent 70%);
+            animation: pulse 10s ease-in-out infinite;
+        }
+
+        .contact-header {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact-avatar {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--accent-orange), #ff8c5a);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: white;
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.3);
+        }
+
+        .contact-details h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--deep-purple);
+        }
+
+        .contact-details p {
+            color: var(--accent-orange);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+
+        .phone-display {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--deep-purple);
+            margin-bottom: 1.5rem;
+            display: block;
+            text-decoration: none;
+            position: relative;
+            z-index: 1;
+            transition: color 0.3s ease;
+        }
+
+        .phone-display:hover {
+            color: var(--vibrant-teal);
+        }
+
+        .whatsapp-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            background: #25D366;
+            color: white;
+            padding: 1.2rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            box-shadow: 0 10px 30px rgba(37, 211, 102, 0.3);
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            justify-content: center;
+        }
+
+        .whatsapp-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 15px 40px rgba(37, 211, 102, 0.4);
+        }
+
+        .qr-notice {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            background: rgba(0, 217, 192, 0.1);
+            border-radius: 12px;
+            border: 2px dashed var(--vibrant-teal);
+            text-align: center;
+            color: var(--deep-purple);
+            font-weight: 600;
+            font-size: 0.9rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .contact-visual img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 20px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--deep-purple);
+            color: white;
+            padding: 4rem 1.5rem 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            color: var(--vibrant-teal);
+        }
+
+        .footer-tagline {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+        }
+
+        .footer-divider {
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--vibrant-teal), var(--accent-orange));
+            margin: 2rem auto;
+            border-radius: 2px;
+        }
+
+        .copyright {
+            opacity: 0.6;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--warm-white);
+                flex-direction: column;
+                padding: 2rem;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+                gap: 1.5rem;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .process-step {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .step-number {
+                margin: 0 auto;
+            }
+
+            .mv-section {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .hero-visuals {
+                gap: 1rem;
+            }
+
+            .hero-item {
+                width: 60px;
+                height: 60px;
+                font-size: 1.5rem;
+            }
+
+            .cta-group {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .cta-primary, .cta-secondary {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .phone-display {
+                font-size: 1.5rem;
+            }
+
+            .faq-question h3 {
+                font-size: 1.1rem;
+            }
+        }
+
+        /* Animation utilities */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .stagger-1 { transition-delay: 0.1s; }
+        .stagger-2 { transition-delay: 0.2s; }
+        .stagger-3 { transition-delay: 0.3s; }
+        .stagger-4 { transition-delay: 0.4s; }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <div class="logo-icon">✦</div>
+                Artspiration
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#about">About</a></li>
+                <li><a href="#who">Who It's For</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#graphic-design">Design</a></li>
+                <li><a href="#why">Why It Matters</a></li>
+                <li><a href="#process">How It Works</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#faqs">FAQs</a></li>
+            </ul>
+            <button class="mobile-menu-btn" onclick="toggleMenu()">☰</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-pattern"></div>
+        <div class="hero-content">
+            <span class="hero-badge">✨ Kenya's Premium Paper Studio</span>
+            <h1>Where Creativity <span>Meets Craft</span></h1>
+            <p class="hero-subtitle">Custom Paper Products & Professional Design Studio</p>
+            <p class="hero-description">We transform your ideas into tangible, beautiful paper products and visual designs—from personalized journals to corporate branding materials that leave lasting impressions.</p>
+            
+            <div class="hero-visuals">
+                <div class="hero-item">📓</div>
+                <div class="hero-item">🎨</div>
+                <div class="hero-item">✨</div>
+                <div class="hero-item">📁</div>
+                <div class="hero-item">🏷️</div>
+            </div>
+
+            <div class="cta-group">
+                <a href="#contact" class="cta-primary">
+                    Start Your Project →
+                </a>
+                <a href="#products" class="cta-secondary">
+                    Explore Products
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section with Mission & Vision -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-tag">Who We Are</span>
+                <h2 class="section-title">About Artspiration</h2>
+            </div>
+            
+            <div class="about-content">
+                <div class="about-text fade-in">
+                    <p><strong>Artspiration</strong> is a creative brand specializing in customized paper products and professional graphic design services. We create single and bulk customized books, notebooks, journals, company profiles, planners, Bibles, folders, stickers, posters, flyers, and all paper-based products.</p>
+                    
+                    <p>In addition, we provide branding services including logo design, brand identity creation, and creative graphic design solutions.</p>
+                    
+                    <div class="highlight-box">
+                        <p>Every project we undertake is a collaboration—a fusion of your vision and our artistic expertise. We believe in the power of tangible, beautifully crafted designs to inspire creativity and bring ideas to life.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mission & Vision Cards -->
+            <div class="mv-section fade-in">
+                <div class="mv-card">
+                    <h3>🎯 Our Mission</h3>
+                    <p>To inspire creativity through meaningful, high-quality, and beautifully crafted designs that bring ideas to life.</p>
+                </div>
+                
+                <div class="mv-card">
+                    <h3>👁️ Our Vision</h3>
+                    <p>To become a leading creative brand known for innovation, artistic excellence, and impactful design.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Who We Serve Section -->
+    <section id="who" class="audience">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-tag">Who We Serve</span>
+                <h2 class="section-title">Designed for Dreamers & Doers</h2>
+                <p class="section-subtitle">Whether you're an individual seeking something special or a business building your brand, we create paper products and designs that speak your language.</p>
+            </div>
+
+            <div class="audience-grid">
+                <div class="audience-card fade-in stagger-1">
+                    <div class="audience-icon">👤</div>
+                    <h3>For Individuals</h3>
+                    <p>Personalized paper goods and design services that reflect your unique style and help you organize your life beautifully.</p>
+                    <ul class="audience-list">
+                        <li>Custom journals & planners</li>
+                        <li>Personalized Bibles & notebooks</li>
+                        <li>Event stationery & invitations</li>
+                        <li>One-off gift creations</li>
+                    </ul>
+                    <div class="graphic-design-examples">
+                        <h4>Graphic Design Services:</h4>
+                        <div class="design-tags">
+                            <span class="design-tag">Personal Branding</span>
+                            <span class="design-tag">Custom Artwork</span>
+                            <span class="design-tag">Invitations</span>
+                            <span class="design-tag">Social Media Graphics</span>
+                            <span class="design-tag">Photo Books</span>
+                            <span class="design-tag">Custom Cards</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="audience-card fade-in stagger-2">
+                    <div class="audience-icon">🏢</div>
+                    <h3>For Businesses</h3>
+                    <p>Professional branding materials, corporate stationery, and comprehensive design solutions that elevate your company's image.</p>
+                    <ul class="audience-list">
+                        <li>Company profiles & portfolios</li>
+                        <li>Corporate stationery sets</li>
+                        <li>Branded notebooks for teams</li>
+                        <li>Marketing materials & flyers</li>
+                    </ul>
+                    <div class="graphic-design-examples">
+                        <h4>Graphic Design Services:</h4>
+                        <div class="design-tags">
+                            <span class="design-tag">Logo Design</span>
+                            <span class="design-tag">Brand Identity</span>
+                            <span class="design-tag">Business Cards</span>
+                            <span class="design-tag">Marketing Assets</span>
+                            <span class="design-tag">Packaging Design</span>
+                            <span class="design-tag">Corporate Reports</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="audience-card fade-in stagger-3">
+                    <div class="audience-icon">🚀</div>
+                    <h3>For Entrepreneurs</h3>
+                    <p>Build your own paper product brand and visual identity with our white-label services and startup-focused design solutions.</p>
+                    <ul class="audience-list">
+                        <li>White-label journal lines</li>
+                        <li>Custom planner collections</li>
+                        <li>Branded merchandise</li>
+                        <li>Reseller partnerships</li>
+                    </ul>
+                    <div class="graphic-design-examples">
+                        <h4>Graphic Design Services:</h4>
+                        <div class="design-tags">
+                            <span class="design-tag">Startup Branding</span>
+                            <span class="design-tag">Pitch Decks</span>
+                            <span class="design-tag">Promotional Content</span>
+                            <span class="design-tag">Brand Kits</span>
+                            <span class="design-tag">Social Media Kits</span>
+                            <span class="design-tag">Product Mockups</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="audience-card fade-in stagger-4">
+                    <div class="audience-icon">🎉</div>
+                    <h3>For Events</h3>
+                    <p>Make your special occasions memorable with custom-designed event stationery, signage, and visual branding materials.</p>
+                    <ul class="audience-list">
+                        <li>Wedding invitations & programs</li>
+                        <li>Corporate event materials</li>
+                        <li>Conference folders & notebooks</li>
+                        <li>Custom stickers & giveaways</li>
+                    </ul>
+                    <div class="graphic-design-examples">
+                        <h4>Graphic Design Services:</h4>
+                        <div class="design-tags">
+                            <span class="design-tag">Event Posters</span>
+                            <span class="design-tag">Programs & Tickets</span>
+                            <span class="design-tag">Banners & Signage</span>
+                            <span class="design-tag">Event Branding</span>
+                            <span class="design-tag">Digital Invitations</span>
+                            <span class="design-tag">Photo Backdrops</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="products">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-tag">What We Offer</span>
+                <h2 class="section-title">Paper, Perfected</h2>
+                <p class="section-subtitle">From single custom pieces to bulk corporate orders, every product is crafted with precision and passion.</p>
+            </div>
+
+            <div class="products-grid">
+                <div class="product-card fade-in stagger-1">
+                    <div class="product-visual">📓</div>
+                    <div class="product-info">
+                        <span class="product-badge">Best Seller</span>
+                        <h3>Custom Journals & Notebooks</h3>
+                        <p>Handcrafted journals with your choice of covers, paper types, and personalization options.</p>
+                        <div class="product-meta">
+                            <span>📦 Single & Bulk</span>
+                            <span>⚡ 3-5 Days</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card fade-in stagger-2">
+                    <div class="product-visual" style="background: linear-gradient(135deg, #FF6B35 0%, #ff8c5a 100%);">📁</div>
+                    <div class="product-info">
+                        <span class="product-badge" style="background: rgba(255,107,53,0.1); color: var(--accent-orange);">Corporate</span>
+                        <h3>Company Profiles</h3>
+                        <p>Premium company profiles and portfolios that showcase your brand story with elegance.</p>
+                        <div class="product-meta">
+                            <span>📦 Bulk Orders</span>
+                            <span>⚡ 5-7 Days</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card fade-in stagger-3">
+                    <div class="product-visual" style="background: linear-gradient(135deg, #00D9C0 0%, #00b8a3 100%);">📅</div>
+                    <div class="product-info">
+                        <span class="product-badge">Popular</span>
+                        <h3>Planners & Organizers</h3>
+                        <p>Custom planners designed for productivity, featuring your branding and specific layouts.</p>
+                        <div class="product-meta">
+                            <span>📦 All Quantities</span>
+                            <span>⚡ 4-6 Days</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card fade-in stagger-1">
+                    <div class="product-visual" style="background: linear-gradient(135deg, #4A306D 0%, #6b4c8a 100%);">✝️</div>
+                    <div class="product-info">
+                        <span class="product-badge">Specialty</span>
+                        <h3>Custom Bibles</h3>
+                        <p>Beautifully bound Bibles with personalized covers, perfect for gifts and special occasions.</p>
+                        <div class="product-meta">
+                            <span>📦 Single Orders</span>
+                            <span>⚡ 3-4 Days</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card fade-in stagger-2">
+                    <div class="product-visual" style="background: linear-gradient(135deg, #1a0f2e 0%, #2D1B4E 100%);">🏷️</div>
+                    <div class="product-info">
+                        <span class="product-badge">Print</span>
+                        <h3>Stickers & Marketing Materials</h3>
+                        <p>High-quality stickers, posters, flyers, and promotional materials that make an impact.</p>
+                        <div class="product-meta">
+                            <span>📦 Bulk Available</span>
+                            <span>⚡ 2-4 Days</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Graphic Design Section -->
+    <section id="graphic-design" class="graphic-design">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-tag" style="background: var(--vibrant-teal); color: var(--deep-purple);">Visual Solutions</span>
+                <h2 class="section-title">Graphic Design</h2>
+                <p class="section-subtitle">Custom design tailored to your vision. We create visual identities and marketing assets that bring your brand to life across all platforms.</p>
+            </div>
+
+            <div class="design-services-grid">
+                <div class="design-service-card fade-in stagger-1">
+                    <div class="design-service-icon">🎨</div>
+                    <h3>Brand Identity</h3>
+                    <p>Logos, color palettes, typography, and comprehensive brand guidelines that establish your unique visual presence.</p>
+                </div>
+
+                <div class="design-service-card fade-in stagger-2">
+                    <div class="design-service-icon">🖼️</div>
+                    <h3>Print Design</h3>
+                    <p>Business cards, stationery, flyers, posters, and marketing materials designed for impact and consistency.</p>
+                </div>
+
+                <div class="design-service-card fade-in stagger-3">
+                    <div class="design-service-icon">📱</div>
+                    <h3>Digital Graphics</h3>
+                    <p>Social media graphics, digital invitations, web assets, and online marketing materials optimized for screens.</p>
+                </div>
+
+                <div class="design-service-card fade-in stagger-4">
+                    <div class="design-service-icon">📦</div>
+                    <h3>Packaging Design</h3>
+                    <p>Product packaging, labels, and branded merchandise that make your products stand out on shelves.</p>
+                </div>
+
+                <div class="design-service-card fade-in stagger-1">
+                    <div class="design-service-icon">🎉</div>
+                    <h3>Event Branding</h3>
+                    <p>Event posters, tickets, programs, banners, and signage that create cohesive experiences for any occasion.</p>
+                </div>
+
+                <div class="design-service-card fade-in stagger-2">
+                    <div class="design-service-icon">✏️</div>
+                    <h3>Custom Artwork</h3>
+                    <p>Illustrations, custom digital artwork, and unique visual elements tailored specifically to your project needs.</p>
+                </div>
+            </div>
+
+            <div class="design-note fade-in">
+                <p>"Custom design tailored to your vision"</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why It Matters Section -->
+    <section id="why" class="impact">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-tag" style="background: var(--vibrant-teal); color: var(--deep-purple);">The Impact</span>
+                <h2 class="section-title">Why It Matters</h2>
+                <p class="section-subtitle">In a digital world, tangible paper products and thoughtful design create connections that screens simply cannot replicate.</p>
+            </div>
+
+            <div class="impact-grid">
+                <div class="impact-card fade-in stagger-1">
+                    <div class="impact-number">01</div>
+                    <h3>First Impressions Last</h3>
+                    <p>A beautifully crafted company profile or business card speaks volumes before you say a word. Premium paper products and professional design signal quality and attention to detail.</p>
+                </div>
+
+                <div class="impact-card fade-in stagger-2">
+                    <div class="impact-number">02</div>
+                    <h3>Tangible Connections</h3>
+                    <p>Physical products and cohesive visual branding create emotional connections. A custom journal or consistent brand identity becomes a cherished part of someone's daily life.</p>
+                </div>
+
+                <div class="impact-card fade-in stagger-3">
+                    <div class="impact-number">03</div>
+                    <h3>Brand Consistency</h3>
+                    <p>Cohesive design across all materials builds trust. From notebooks to flyers to digital graphics, we ensure your visual identity remains consistent and memorable.</p>
+                </div>
+
+                <div class="impact-card fade-in stagger-4">
+                    <div class="impact-number">04</div>
+                    <h3>Local Craftsmanship</h3>
+                    <p>By choosing Artspiration, you support local Kenyan craftsmanship and design expertise while receiving personalized service and faster turnaround times.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section id="process" class="process">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-tag">How It Works</span>
+                <h2 class="section-title">From Idea to Reality</h2>
+                <p class="section-subtitle">Simple, collaborative, and designed around your needs.</p>
+            </div>
+
+            <div class="process-steps">
+                <div class="process-step fade-in stagger-1">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Consultation</h3>
+                        <p>Share your vision with us. We'll discuss your needs, preferences, budget, and timeline to understand exactly what you're looking for.</p>
+                    </div>
+                </div>
+
+                <div class="process-step fade-in stagger-2">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Design & Proofing</h3>
+                        <p>Our designers create mockups and samples for your approval. We refine until it's perfect—no surprises, only satisfaction.</p>
+                    </div>
+                </div>
+
+                <div class="process-step fade-in stagger-3">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Craft & Create</h3>
+                        <p>Once approved, we bring your project to life using premium materials and meticulous attention to every detail.</p>
+                    </div>
+                </div>
+
+                <div class="process-step fade-in stagger-4">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3>Delivery & Delight</h3>
+                        <p>Your finished products are carefully packaged and delivered. We follow up to ensure you're absolutely thrilled with the result.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery">
+        <div class="container" style="max-width: 1200px;">
+            <div class="section-header fade-in">
+                <span class="section-tag">The Collection</span>
+                <h2 class="section-title" style="font-size: 2.5rem;">Crafted with Care</h2>
+            </div>
+            <div class="gallery-grid fade-in">
+                <div class="gallery-item"><span>📖</span></div>
+                <div class="gallery-item"><span>🎨</span></div>
+                <div class="gallery-item"><span>✂️</span></div>
+                <div class="gallery-item"><span>🖋️</span></div>
+                <div class="gallery-item"><span>📐</span></div>
+                <div class="gallery-item"><span>🎁</span></div>
+                <div class="gallery-item"><span>📋</span></div>
+                <div class="gallery-item"><span>✉️</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-tag">Let's Create</span>
+                <h2 class="section-title">Start Your Project</h2>
+                <p class="section-subtitle">Ready to bring your ideas to life? Get in touch with Glory today.</p>
+            </div>
+
+            <div class="contact-wrapper">
+                <div class="contact-info fade-in stagger-1">
+                    <div class="contact-card">
+                        <div class="contact-header">
+                            <div class="contact-avatar">👋</div>
+                            <div class="contact-details">
+                                <h3>Glory</h3>
+                                <p>Creative Director</p>
+                            </div>
+                        </div>
+                        
+                        <a href="tel:+254724116446" class="phone-display">
+                            0724 116 446
+                        </a>
+                        
+                        <a href="https://wa.me/254724116446" class="whatsapp-btn" target="_blank">
+                            <span style="font-size: 1.5rem;">💬</span>
+                            Chat on WhatsApp
+                        </a>
+                        
+                        <div class="qr-notice">
+                            📱 Scan QR code to save this contact instantly
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-visual fade-in stagger-2">
+                    <img src="https://i.imgur.com/At8GoqL.png" alt="Let's Talk" />
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faqs" class="faqs">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-tag">Questions</span>
+                <h2 class="section-title">Frequently Asked Questions</h2>
+                <p class="section-subtitle">Everything you need to know about working with Artspiration.</p>
+            </div>
+
+            <div class="faq-container fade-in">
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <h3>Can I get a fully custom design?</h3>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes! At Artspiration, every design is tailored to your vision and purpose. We start by understanding your goals, theme, and audience, then create something unique just for you. Prefer a guided option? We can do that too, but everything is refined to feel intentional and personal.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <h3>What graphic design services do you offer?</h3>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>We create a wide range of designs for individuals, businesses, entrepreneurs, and events:</p>
+                        <ul>
+                            <li>Logos & brand identity kits</li>
+                            <li>Business cards & stationery</li>
+                            <li>Social media graphics</li>
+                            <li>Flyers, posters, and marketing materials</li>
+                            <li>Packaging design</li>
+                            <li>Event branding (tickets, programs, banners)</li>
+                            <li>Custom digital artwork</li>
+                        </ul>
+                        <p>We can also integrate graphic design with our paper products for a seamless look across digital and print.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <h3>How does your design process work?</h3>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Here's our step-by-step process to keep things clear and smooth:</p>
+                        <ul>
+                            <li><strong>Consultation</strong> – We talk through your goals, theme, and vision.</li>
+                            <li><strong>Concepts</strong> – Initial designs are created from your brief.</li>
+                            <li><strong>Revisions</strong> – We refine based on your feedback.</li>
+                            <li><strong>Payment</strong> – Once approved, payment is completed.</li>
+                            <li><strong>Production (if applicable)</strong> – Printed products are made (printing happens on Tuesdays & Thursdays).</li>
+                            <li><strong>Delivery / Pickup</strong> – Printed products are delivered on Wednesdays & Fridays, or picked up. Digital files can be delivered anytime after the project is complete.</li>
+                        </ul>
+                        <p>Please allow a grace period for planning and production to ensure high-quality results.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <h3>Can you match my existing brand or event theme?</h3>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Absolutely! Whether it's a logo, brand colors, or a specific event theme, we design in alignment with your existing style.</p>
+                        <ul>
+                            <li><strong>Businesses:</strong> Maintain brand consistency across all materials.</li>
+                            <li><strong>Events & personal projects:</strong> Cohesive, tailored designs that match your chosen aesthetic.</li>
+                        </ul>
+                        <p>No brand yet? We can create one from scratch for you.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <h3>Do you handle both digital and printed products?</h3>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes! We bridge the gap between digital creativity and tangible products:</p>
+                        <ul>
+                            <li><strong>Digital:</strong> Logos, social graphics, marketing assets</li>
+                            <li><strong>Printed:</strong> Invitations, programs, business cards, branded stationery</li>
+                            <li><strong>Integrated:</strong> Designs work seamlessly across digital and print</li>
+                        </ul>
+                        <p>This ensures your brand or event looks consistent everywhere.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">Artspiration</div>
+            <p class="footer-tagline">Where Creativity Meets Craft</p>
+            <div class="footer-divider"></div>
+            <p class="copyright">© 2024 Artspiration. Crafted with 💜 in Kenya</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        }
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('navLinks').classList.remove('active');
+            });
+        });
+
+        // FAQ Toggle
+        function toggleFaq(element) {
+            const faqItem = element.parentElement;
+            const isActive = faqItem.classList.contains('active');
+            
+            // Close all FAQ items
+            document.querySelectorAll('.faq-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // Open clicked item if it wasn't active
+            if (!isActive) {
+                faqItem.classList.add('active');
+            }
+        }
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Navigation background on scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('.nav');
+            if (window.scrollY > 100) {
+                nav.style.boxShadow = '0 2px 20px rgba(0,0,0,0.1)';
+            } else {
+                nav.style.boxShadow = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
